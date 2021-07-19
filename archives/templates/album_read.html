@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ album.title }}{% endblock title %}
+{% block content %}
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h1>{{ album.artist|title }} - {{ album.title|title }}</h1>
+    <hr>
+    <ul>
+        <li>Album title:{{ album.title|title }}</li>
+        <li>Artist:<a href="{% url 'archives:artist_read' pk=album.artist.pk %}">{{ album.artist|title }}</a></li>
+        <li>Year:{{ album.year }}</li>
+    </ul>
+    <hr>
+    <h3>Tracklist:</h3>
+    <hr>
+    {% for song in album.songs.all %}
+        <div>
+            {{ song.track_no|stringformat:"02d" }} - {{ song.title|title }} ({{ song.duration }})
+            <a href="{% url 'archives:song_update' pk=song.pk %}">Edit</a>
+            <a href="{% url 'archives:song_delete' pk=song.pk %}">Delete</a>
+        </div>
+    {% empty %}
+        <div>
+            No songs to display.
+        </div>
+    {% endfor %}
+    <hr>
+    <a href="{% url 'archives:song_create' pk=album.pk %}" role="button" class="btn btn-secondary w-100 mb-2">Add song</a>
+    <a href="{% url 'archives:artist_read' pk=album.artist.pk %}" role="button" class="btn btn-secondary w-100">{{ album.artist }}'s albums</a>
+{% endblock content %}

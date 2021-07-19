@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Updating Album {{ album|title }} of {{ form.initial.artist.name|title }}{% endblock title %}
+{% block content %}
+    <form action="" method="post">
+        {% for hidden_field in form.hidden_fields %}
+            {{ hidden_field.errors }}
+            {{ hidden_field }}
+        {% endfor %}
+        {% csrf_token %}
+        {{ form.non_form_errors }}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit" class="btn btn-primary w-100 mb-2">Update album</button>
+        <a href="{{ form.initial.artist.get_absolute_url }}" role="button" class="btn btn-secondary w-100">Back to artist</a>
+    </form>
+{% endblock content %}
+
